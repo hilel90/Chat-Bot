@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <title>צ'אט בוט תמיכה טכנית</title>
+  <style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #e6f0fa;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  direction: rtl;
+}
+
+/* מראה טלפון */
+#chat {
+  width: 360px;
+  height: 640px;
+  border-radius: 30px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #b3d1ff;
+}
+
+/* כותרת בסגנון וואטסאפ */
+#chat::before {
+  content: "צ'אט בוט תמיכה טכנית";
+  display: block;
+  background-color: #007bff;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* שאר העיצוב נשאר כמעט זהה */
+.message {
+  padding: 12px 20px;
+  margin: 10px 15px;
+  border-radius: 25px;
+  max-width: 75%;
+  font-size: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.bot {
+  background-color: #d0e7ff;
+  color: #003a75;
+  align-self: flex-start;
+  border-top-left-radius: 0;
+}
+
+.user {
+  background-color: #a8d0ff;
+  color: #003a75;
+  align-self: flex-end;
+  border-top-right-radius: 0;
+}
+
+.options-row {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 10px 15px;
+  gap: 10px;
+}
+
+.option {
+  background-color: #58a6ff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.25s ease;
+  box-shadow: 0 2px 6px rgba(24, 144, 255, 0.4);
+}
+
+.option:hover {
+  background-color: #1c7ed6;
+  box-shadow: 0 3px 8px rgba(12, 102, 204, 0.6);
+}
+
+a {
+  color: #0a56b3;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+#chat::-webkit-scrollbar {
+  width: 7px;
+}
+
+#chat::-webkit-scrollbar-thumb {
+  background-color: #82b1ff;
+  border-radius: 4px;
+}
+
+  </style>
+</head>
+<body>
+  <div id="chat">
+  </div>
+
+  <script>
+    const chat = document.getElementById('chat');
+    let lastClothingChoice = '';
+    let lastSport = '';
+
+    function addMessage(text, sender = 'bot') {
+      const message = document.createElement('div');
+      message.className = `message ${sender}`;
+      message.innerHTML = text;
+      chat.appendChild(message);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function createUserOption(text, callback) {
+      const button = document.createElement('button');
+      button.className = 'option';
+      button.innerText = text;
+      button.onclick = () => {
+        removeOptions();
+        addMessage(text, 'user');
+        callback();
+      };
+      return button;
+    }
+
+    function removeOptions() {
+      const options = document.querySelectorAll('.options-row');
+      options.forEach(opt => opt.remove());
+    }
+
+  function showMainOptions() {
+  addMessage('מה אתה מחפש?');
+  const row = document.createElement('div');
+  row.className = 'options-row';
+
+  row.appendChild(createUserOption('בגדים לספורט', showSportOptions));
+  row.appendChild(createUserOption('אביזרים לספורט', () => {
+    window.open('https://zaboos.com/product-category/%d7%90%d7%91%d7%99%d7%96%d7%a8%d7%99%d7%9d-%d7%95%d7%a6%d7%99%d7%95%d7%93-%d7%a1%d7%a4%d7%95%d7%a8%d7%98/', '_blank');
+  }));
+
+
+  chat.appendChild(row);
+}
+
+
+    function showSupportOptions() {
+      addMessage('בחר תחום:');
+      const row = document.createElement('div');
+      row.className = 'options-row';
+      ['משלוח וזמן אספקה', 'תשלום ואבטחה', 'הזמנה ומדיניות', 'מידות ומוצרים', 'נעליים – החלפה, אחריות ואיכות'].forEach(option => {
+        row.appendChild(createUserOption(option, () => {
+          addMessage(`נבחר: ${option}`);
+        }));
+      });
+      chat.appendChild(row);
+    }
+
+    function showSportOptions() {
+      addMessage('איזה ספורט אתה מחפש?');
+      const row = document.createElement('div');
+      row.className = 'options-row';
+      row.appendChild(createUserOption('כדורסל', () => { lastSport = 'כדורסל'; showBasketballOptions(); }));
+      row.appendChild(createUserOption('כדורגל', () => { lastSport = 'כדורגל'; showClothingTypeOptions(); }));
+      chat.appendChild(row);
+    }
+
+    function showBasketballOptions() {
+      addMessage('בחר סוג פריט לכדורסל NBA:');
+      const row = document.createElement('div');
+      row.className = 'options-row';
+      row.appendChild(createUserOption('מכנס NBA', () => {
+        window.open('https://zaboos.com/product-category/%d7%9e%d7%9b%d7%a0%d7%a1%d7%99-nba/', '_blank');
+      }));
+      row.appendChild(createUserOption('גופיות NBA', () => {
+        window.open('https://zaboos.com/product-category/%d7%9b%d7%9c%d7%9c%d7%99/%d7%92%d7%95%d7%a4%d7%99%d7%95%d7%aa-nba/', '_blank');
+      }));
+      row.appendChild(createUserOption('גופיות NBA רטרו', () => {
+        window.open('https://zaboos.com/product-category/%d7%92%d7%95%d7%a4%d7%99%d7%95%d7%aa-%d7%a8%d7%98%d7%a8%d7%95-nba/', '_blank');
+      }));
+      row.appendChild(createUserOption('גקטים NBA', () => {
+        window.open('https://zaboos.com/product-category/%d7%92%d7%b3%d7%a7%d7%98%d7%99%d7%9d-nba/', '_blank');
+      }));
+      row.appendChild(createUserOption('חולצות NBA', () => {
+        window.open('https://zaboos.com/product-category/%d7%9b%d7%9c%d7%9c%d7%99/%d7%97%d7%95%d7%9c%d7%a6%d7%95%d7%aa-%d7%9b%d7%93%d7%95%d7%a8%d7%a1%d7%9c-nba/', '_blank');
+      }));
+      chat.appendChild(row);
+    }
+
+    function showClothingTypeOptions() {
+      addMessage('איזה סוג בגד אתה מחפש?');
+      const row = document.createElement('div');
+      row.className = 'options-row';
+      ['חולצות', 'מכנסיים', 'ביגוד לחורף', 'חליפות'].forEach(type => {
+        row.appendChild(createUserOption(type, () => {
+          lastClothingChoice = type;
+          if (type === 'מכנסיים') {
+            window.open("https://zaboos.com/product-category/%d7%9e%d7%9b%d7%a0%d7%a1%d7%99%d7%99%d7%9d-%d7%a7%d7%a6%d7%a8%d7%99%d7%9d/", '_blank');
+          } else if (type === 'ביגוד לחורף') {
+            window.open("https://zaboos.com/product-category/%d7%97%d7%95%d7%a8%d7%a3/", '_blank');
+          } else if (type === 'חליפות') {
+            showSuitOptions();
+          } else {
+            showAudienceOptions();
+          }
+        }));
+      });
+      chat.appendChild(row);
+    }
+
+    function showSuitOptions() {
+      addMessage('איזה סוג חליפות תרצה?');
+      const row = document.createElement('div');
+      row.className = 'options-row';
+      row.appendChild(createUserOption('חליפות ילדים 25/6', () => {
+        window.open("https://zaboos.com/product-category/%d7%97%d7%95%d7%9c%d7%a6%d7%95%d7%aa-%d7%9b%d7%93%d7%95%d7%a8%d7%92%d7%9c-%d7%9c%d7%99%d7%9c%d7%93%d7%99%d7%9d/", '_blank');
+      }));
+      row.appendChild(createUserOption('חליפות ילדים רטרו', () => {
+        window.open("https://zaboos.com/product-category/%d7%97%d7%9c%d7%99%d7%a4%d7%95%d7%aa-%d7%a8%d7%98%d7%a8%d7%95-%d7%99%d7%9c%d7%93%d7%99%d7%9d/", '_blank');
+      }));
+      chat.appendChild(row);
+    }
+
+    function showAudienceOptions() {
+      addMessage('מה קהל היעד?');
+      const row = document.createElement('div');
+      row.className = 'options-row';
+      row.appendChild(createUserOption('ילדים', () => addMessage('בקרוב נוסיף גם לילדים...')));
+      row.appendChild(createUserOption('מבוגרים', showShirtTypeOptions));
+      chat.appendChild(row);
+    }
+
+    function showShirtTypeOptions() {
+      addMessage('איזה סוג חולצה אתה מחפש?');
+      const row = document.createElement('div');
+      row.className = 'options-row';
+      row.appendChild(createUserOption('נשים 25/6', () => {
+        addMessage('<a href="https://zaboos.com/product-category/%d7%97%d7%95%d7%9c%d7%a6%d7%95%d7%aa-%d7%9b%d7%93%d7%95%d7%a8%d7%92%d7%9c-%d7%a0%d7%a9%d7%99%d7%9d/page/2/" target="_blank">הנה חולצת נשים 25/6</a>');
+      }));
+      row.appendChild(createUserOption('גברים 25/6', () => {
+        addMessage('<a href="https://zaboos.com/product-category/%D7%A2%D7%95%D7%A0%D7%AA-2026-25/" target="_blank">הנה חולצת גברים 25/6</a>');
+      }));
+      row.appendChild(createUserOption('חולצת רטרו', () => {
+        addMessage('<a href="https://zaboos.com/product-category/%d7%97%d7%95%d7%9c%d7%a6%d7%95%d7%aa-%d7%a8%d7%98%d7%a8%d7%95/" target="_blank">הנה חולצת רטרו</a>');
+      }));
+      row.appendChild(createUserOption('חולצת פולו', () => {
+        addMessage('<a href="https://zaboos.com/product-category/%d7%9b%d7%9c%d7%9c%d7%99/%d7%97%d7%95%d7%9c%d7%a6%d7%95%d7%aa-%d7%a4%d7%95%d7%9c%d7%95/" target="_blank">הנה חולצת פולו</a>');
+      }));
+      chat.appendChild(row);
+    }
+
+    showMainOptions();
+  </script>
+</body>
+</html>
